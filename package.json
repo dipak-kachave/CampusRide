@@ -1,0 +1,26 @@
+{
+  "name": "campusride",
+  "version": "1.0.0",
+  "description": "CampusRide - RCPIT Campus Mobility & Carpooling Platform",
+  "main": "server/src/index.js",
+  "scripts": {
+    "install:server": "npm --prefix server install",
+    "install:client": "npm --prefix client install",
+    "install:all": "npm run install:server && npm run install:client",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "build:server": "npm --prefix server install",
+    "build:all": "npm run install:all && npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev"
+  },
+  "keywords": [
+    "campusride",
+    "carpool",
+    "rcpit",
+    "shirpur",
+    "mobility"
+  ],
+  "author": "Dipak Kachave",
+  "license": "ISC"
+}
