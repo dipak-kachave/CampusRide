@@ -1,9 +1,11 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDB = require("./config/db");
 
-// Load environment variables
+// Load environment variables (supports running from repo root or /server)
+dotenv.config({ path: path.join(__dirname, "../.env") });
 dotenv.config();
 
 // Connect to MongoDB
@@ -61,7 +63,6 @@ app.get("/api/health", (req, res) => {
 });
 
 // Serve frontend client build in production
-const path = require("path");
 const clientDist = path.join(__dirname, "../../client/dist");
 app.use(express.static(clientDist));
 app.get("*", (req, res) => {

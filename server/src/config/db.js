@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const seedDefaults = require("./seedDefaults");
 
 const connectDB = async () => {
   const uri =
@@ -10,6 +11,7 @@ const connectDB = async () => {
       serverSelectionTimeoutMS: 5000,
     });
     console.log(`[Database] MongoDB Connected: ${conn.connection.host}`);
+    await seedDefaults();
   } catch (error) {
     console.error(`[Database] MongoDB Connection Error: ${error.message}`);
     console.log("[Database] Please check your MONGODB_URI in server/.env file.");

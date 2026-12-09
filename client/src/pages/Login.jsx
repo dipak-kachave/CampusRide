@@ -31,11 +31,6 @@ export default function Login() {
     }
   };
 
-  const fillDemo = () => {
-    setEmail("dipakka974@gmail.com");
-    setPassword("Dipak@2007");
-  };
-
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xl space-y-6">
@@ -65,7 +60,7 @@ export default function Login() {
               <input
                 type="email"
                 required
-                placeholder="yourname@gmail.com or @rcpit.ac.in"
+                placeholder="yourname@gmail.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
@@ -101,13 +96,6 @@ export default function Login() {
         </form>
 
         <div className="pt-2 border-t border-slate-100 text-center space-y-3">
-          <button
-            type="button"
-            onClick={fillDemo}
-            className="text-xs text-blue-600 hover:underline font-medium"
-          >
-            Demo: Autofill sample credentials
-          </button>
           <p className="text-xs text-slate-500">
             Don't have an account?{" "}
             <Link to="/register" className="text-blue-600 font-semibold hover:underline">
