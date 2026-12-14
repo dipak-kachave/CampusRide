@@ -218,16 +218,16 @@ export default function Rides() {
     setLuggageOnly(false);
   };
 
-  // Time formatting helper
+  // Time formatting helper (12-hour AM/PM in user's local timezone)
   const getDepartureTimeFormatted = (dateStr) => {
     const d = new Date(dateStr);
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true });
   };
 
   // Estimated arrival time (~20 mins for campus routes)
   const getArrivalTimeFormatted = (dateStr) => {
     const d = new Date(new Date(dateStr).getTime() + 20 * 60 * 1000);
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true });
   };
 
   return (
@@ -592,7 +592,14 @@ export default function Rides() {
             {/* Header: Outbound • Date & Count */}
             <div className="flex items-center justify-between px-1">
               <h2 className="font-extrabold text-base sm:text-lg text-slate-900">
-                Outbound • {new Date(date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}{" "}
+                Outbound •{" "}
+                {date
+                  ? new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+                      weekday: "short",
+                      day: "numeric",
+                      month: "short",
+                    })
+                  : "All Upcoming"}{" "}
                 <span className="text-slate-500 font-semibold text-sm">
                   {from && from !== "All" ? from : "Any Pickup"} → {to && to !== "All" ? to : "Any Destination"}
                 </span>

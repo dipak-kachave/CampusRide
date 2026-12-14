@@ -13,12 +13,16 @@ import {
 } from "lucide-react";
 import NotificationBell from "./NotificationBell";
 import PublishRideModal from "./PublishRideModal";
+import VerifyIdCardModal from "./VerifyIdCardModal";
 
 export default function Navbar() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
+  const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+
+  const isVerified = user?.isVerified || user?.verificationStatus === "verified";
 
   const handleLogout = () => {
     logout();
@@ -28,6 +32,10 @@ export default function Navbar() {
   const handleOfferRideClick = () => {
     if (!isAuthenticated) {
       navigate("/login");
+      return;
+    }
+    if (!isVerified) {
+      setIsVerifyModalOpen(true);
       return;
     }
     setIsPublishModalOpen(true);
@@ -221,9 +229,19 @@ export default function Navbar() {
       <PublishRideModal
         isOpen={isPublishModalOpen}
         onClose={() => setIsPublishModalOpen(false)}
-        onRideCreated={(ride) => {
+        onRideCreated={() => {
           setIsPublishModalOpen(false);
+          window.dispatchEvent(new CustomEvent("campusride:ride-created"));
           navigate("/dashboard");
+        }}
+      />
+
+      {/* Verify ID Modal if unverified user clicks Offer a ride */}
+      <VerifyIdCardModal
+        isOpen={isVerifyModalOpen}
+        onClose={() => setIsVerifyModalOpen(false)}
+        onUploadSuccess={() => {
+          if (refreshUser) refreshUser();
         }}
       />
     </>

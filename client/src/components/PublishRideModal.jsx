@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { X, Car, MapPin, Clock, Users, IndianRupee, AlertCircle, ShieldCheck, Sparkles, Heart } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { toDateTimeLocalString } from "../utils/dateFormatter";
@@ -32,6 +32,7 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     fetch("/api/locations")
@@ -70,6 +71,7 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     setError("");
 
     if (!token || !user) {
@@ -98,6 +100,7 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
       return;
     }
 
+    submittingRef.current = true;
     setLoading(true);
     try {
       const payload = {
@@ -135,11 +138,12 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
     } catch (err) {
       setError(err.message || "Error publishing ride");
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
 
-  const minDateTime = toDateTimeLocalString(new Date(Date.now() + 5 * 60 * 1000));
+  const minDateTime = toDateTimeLocalString(new Date());
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">

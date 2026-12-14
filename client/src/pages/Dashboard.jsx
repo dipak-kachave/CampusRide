@@ -76,6 +76,14 @@ export default function Dashboard() {
     fetchData();
   }, [token]);
 
+  useEffect(() => {
+    const handleRideCreated = () => {
+      fetchData();
+    };
+    window.addEventListener("campusride:ride-created", handleRideCreated);
+    return () => window.removeEventListener("campusride:ride-created", handleRideCreated);
+  }, [token]);
+
   // Driver: Respond to passenger
   const handleRespondPassenger = async (rideId, passengerId, decision) => {
     try {

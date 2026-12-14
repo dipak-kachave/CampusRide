@@ -114,15 +114,15 @@ export default function RideDetails() {
     month: "long",
   });
   const departureTimeOnly = departureDateObj.toLocaleTimeString([], {
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
-    hour12: false,
+    hour12: true,
   });
   const arrivalDateObj = new Date(departureDateObj.getTime() + 20 * 60 * 1000);
   const arrivalTimeOnly = arrivalDateObj.toLocaleTimeString([], {
-    hour: "2-digit",
+    hour: "numeric",
     minute: "2-digit",
-    hour12: false,
+    hour12: true,
   });
 
   const totalPrice = (ride.pricePerSeat || 0) * passengerCount;
