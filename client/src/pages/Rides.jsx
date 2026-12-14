@@ -22,7 +22,7 @@ import { useAuth } from "../context/AuthContext";
 import ShirpurMap from "../components/ShirpurMap";
 import VerifyIdCardModal from "../components/VerifyIdCardModal";
 import PublishRideModal from "../components/PublishRideModal";
-import { formatDepartureTime } from "../utils/dateFormatter";
+import { formatDepartureTime, toLocalDateString } from "../utils/dateFormatter";
 
 export default function Rides() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -45,7 +45,7 @@ export default function Rides() {
   const [from, setFrom] = useState(searchParams.get("from") || "");
   const [to, setTo] = useState(searchParams.get("to") || "");
   const [date, setDate] = useState(
-    searchParams.get("date") || new Date().toISOString().split("T")[0]
+    searchParams.get("date") || toLocalDateString()
   );
   const [returnDate, setReturnDate] = useState(searchParams.get("returnDate") || "");
   const [passengers, setPassengers] = useState(

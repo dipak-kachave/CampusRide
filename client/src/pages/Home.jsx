@@ -14,6 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { toLocalDateString } from "../utils/dateFormatter";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -30,10 +31,7 @@ export default function Home() {
 
   const [from, setFrom] = useState("RCPIT Main Gate");
   const [to, setTo] = useState("Shirpur Bus Stand");
-  const [departureDate, setDepartureDate] = useState(() => {
-    const today = new Date();
-    return today.toISOString().split("T")[0];
-  });
+  const [departureDate, setDepartureDate] = useState(() => toLocalDateString());
   const [returnDate, setReturnDate] = useState("");
   const [passengers, setPassengers] = useState(1);
   const [isPassengerDropdownOpen, setIsPassengerDropdownOpen] = useState(false);
@@ -153,7 +151,7 @@ export default function Home() {
               <input
                 type="date"
                 value={departureDate}
-                min={new Date().toISOString().split("T")[0]}
+                min={toLocalDateString()}
                 onChange={(e) => setDepartureDate(e.target.value)}
                 className="w-full font-bold text-slate-900 bg-transparent text-sm sm:text-base outline-none cursor-pointer mt-0.5"
               />
@@ -167,7 +165,7 @@ export default function Home() {
               <input
                 type="date"
                 value={returnDate}
-                min={departureDate || new Date().toISOString().split("T")[0]}
+                min={departureDate || toLocalDateString()}
                 onChange={(e) => setReturnDate(e.target.value)}
                 placeholder="Date"
                 className="w-full font-bold text-slate-900 bg-transparent text-sm sm:text-base outline-none cursor-pointer mt-0.5 text-slate-500"

@@ -77,10 +77,18 @@ const getAllRides = async (req, res) => {
       query.womenOnly = true;
     }
     if (date) {
-      const startOfDay = new Date(date);
-      startOfDay.setHours(0, 0, 0, 0);
-      const endOfDay = new Date(date);
-      endOfDay.setHours(23, 59, 59, 999);
+      // Parse YYYY-MM-DD in IST (+05:30) so cloud servers running in UTC match Indian calendar days
+      const isIsoDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(date.trim());
+      const startOfDay = isIsoDateOnly
+        ? new Date(`${date.trim()}T00:00:00.000+05:30`)
+        : new Date(date);
+      const endOfDay = isIsoDateOnly
+        ? new Date(`${date.trim()}T23:59:59.999+05:30`)
+        : new Date(date);
+      if (!isIsoDateOnly) {
+        startOfDay.setHours(0, 0, 0, 0);
+        endOfDay.setHours(23, 59, 59, 999);
+      }
       query.departureTime = {
         $gte: startOfDay > now ? startOfDay : now,
         $lte: endOfDay,
@@ -205,7 +213,15 @@ const createRide = async (req, res) => {
     }
 
     // STEP 1: Date departure validation (reject in past)
-    const depDate = new Date(departureTime);
+    // If a client sends a timezone-naive string (YYYY-MM-DDTHH:mm), interpret it as IST (+05:30) rather than server UTC
+    let rawDeparture = departureTime;
+    if (
+      typeof rawDeparture === "string" &&
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(rawDeparture.trim())
+    ) {
+      rawDeparture = `${rawDeparture.trim()}+05:30`;
+    }
+    const depDate = new Date(rawDeparture);
     if (isNaN(depDate.getTime())) {
       return res.status(400).json({
         success: false,

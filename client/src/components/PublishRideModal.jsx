@@ -45,6 +45,16 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
       .catch((err) => console.error("Error fetching locations:", err));
   }, []);
 
+  useEffect(() => {
+    if (isOpen) {
+      setError("");
+      setFormData((prev) => ({
+        ...prev,
+        departureTime: toDateTimeLocalString(new Date(Date.now() + 60 * 60 * 1000)),
+      }));
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handleChange = (e) => {
@@ -90,13 +100,19 @@ export default function PublishRideModal({ isOpen, onClose, onRideCreated }) {
 
     setLoading(true);
     try {
+      const payload = {
+        ...formData,
+        // Convert browser local datetime-local string to exact UTC ISO timestamp
+        departureTime: selectedTime.toISOString(),
+      };
+
       const res = await fetch("/api/rides", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       if (res.status === 401) {
